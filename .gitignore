@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environment (uv)
+.venv/
+
+# Raw dataset: download it from Kaggle (see README)
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated data: regenerate it with scripts/prepare_data.py and experiments/neighbourhood_distance_matrix.py
+data/processed/*
+!data/processed/.gitkeep
+
+# Experiment outputs: regenerate them with the scripts in experiments/
+results/*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

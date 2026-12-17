@@ -1,0 +1,252 @@
+
+raw_path: data/raw
+raw_filename: Cleaned_airbnb_barcelona.csv
+
+processed_path: data/processed
+processed_filename: processed_data.csv
+processed_report: report.json
+
+unused_columns:
+- latitude
+- longitude
+- zipcode
+- host_id
+- has_availability 
+- number_of_reviews_ltm
+- host_listings_count
+- availability_30
+- availability_60
+- availability_90 
+- availability_365
+- 'Unnamed: 0'
+- review_scores_rating
+
+min_count_property: 20
+
+min_count_amenity: 100
+
+ranges:
+  accommodates: [1, 20]
+  bathrooms: [0, 20]
+  bedrooms: [0, 20]
+  beds: [0, 50]
+  minimum_nights: [1, 365]
+  price: [1.0, null] 
+
+id_column: id
+
+feature_columns:
+- accommodates
+- bathrooms
+- bedrooms
+- beds
+- minimum_nights
+- host_is_superhost
+- neighbourhood_camp_d'en_grassot_i_gracia_nova
+- neighbourhood_can_baro
+- neighbourhood_carmel
+- neighbourhood_ciutat_vella
+- neighbourhood_diagonal_mar___la_mar_bella
+- neighbourhood_dreta_de_l'eixample
+- neighbourhood_eixample
+- neighbourhood_el_baix_guinardo
+- neighbourhood_el_besos_i_el_maresme
+- neighbourhood_el_bon_pastor
+- neighbourhood_el_born
+- neighbourhood_el_camp_de_l'arpa_del_clot
+- neighbourhood_el_clot
+- neighbourhood_el_coll
+- neighbourhood_el_congres_i_els_indians
+- neighbourhood_el_fort_pienc
+- neighbourhood_el_gotic
+- neighbourhood_el_poble_sec
+- neighbourhood_el_poblenou
+- neighbourhood_el_putget_i_farro
+- neighbourhood_el_raval
+- neighbourhood_glories___el_parc
+- neighbourhood_gracia
+- neighbourhood_guinardo
+- neighbourhood_horta
+- neighbourhood_horta_guinardo
+- neighbourhood_l'antiga_esquerra_de_l'eixample
+- neighbourhood_la_barceloneta
+- neighbourhood_la_font_d'en_fargues
+- neighbourhood_la_guineueta___canyelles
+- neighbourhood_la_maternitat_i_sant_ramon
+- neighbourhood_la_nova_esquerra_de_l'eixample
+- neighbourhood_la_prosperitat
+- neighbourhood_la_sagrada_familia
+- neighbourhood_la_sagrera
+- neighbourhood_la_salut
+- neighbourhood_la_teixonera
+- neighbourhood_la_trinitat_vella
+- neighbourhood_la_vall_d'hebron
+- neighbourhood_la_verneda_i_la_pau
+- neighbourhood_la_vila_olimpica
+- neighbourhood_les_corts
+- neighbourhood_les_tres_torres
+- neighbourhood_montbau
+- neighbourhood_navas
+- neighbourhood_nou_barris
+- neighbourhood_pedralbes
+- neighbourhood_porta
+- neighbourhood_provencals_del_poblenou
+- neighbourhood_sant_andreu
+- neighbourhood_sant_andreu_de_palomar
+- neighbourhood_sant_antoni
+- neighbourhood_sant_genis_dels_agudells
+- neighbourhood_sant_gervasi___galvany
+- neighbourhood_sant_gervasi___la_bonanova
+- neighbourhood_sant_marti
+- neighbourhood_sant_marti_de_provencals
+- neighbourhood_sant_pere/santa_caterina
+- neighbourhood_sants_montjuic
+- neighbourhood_sarria
+- neighbourhood_sarria_sant_gervasi
+- neighbourhood_torre_baro
+- neighbourhood_trinitat_nova
+- neighbourhood_turo_de_la_peira___can_peguera
+- neighbourhood_vallcarca_i_els_penitents
+- neighbourhood_verdum___los_roquetes
+- neighbourhood_vila_de_gracia
+- neighbourhood_vilapicina_i_la_torre_llobeta
+- property_aparthotel
+- property_apartment
+- property_bed_and_breakfast
+- property_boat
+- property_boutique_hotel
+- property_casa_particular_(cuba)
+- property_condominium
+- property_guest_suite
+- property_guesthouse
+- property_hostel
+- property_hotel
+- property_house
+- property_loft
+- property_other
+- property_serviced_apartment
+- property_townhouse
+- property_villa
+- room_entire_home/apt
+- room_private_room
+- room_shared_room
+- amenity_24_hour_check_in
+- amenity_accessible_height_bed
+- amenity_accessible_height_toilet
+- amenity_air_conditioning
+- amenity_bbq_grill
+- amenity_baby_bath
+- amenity_babysitter_recommendations
+- amenity_balcony
+- amenity_bath_towel
+- amenity_bathroom_essentials
+- amenity_bathtub
+- amenity_beach_essentials
+- amenity_beachfront
+- amenity_bed_clothes
+- amenity_breakfast
+- amenity_building_staff
+- amenity_buzzerwireless_intercom
+- amenity_carbon_monoxide_detector
+- amenity_changing_table
+- amenity_childrens_books_and_toys
+- amenity_childrens_dinnerware
+- amenity_cleaning_before_checkout
+- amenity_coffee_maker
+- amenity_crib
+- amenity_disabled_parking_spot
+- amenity_dishwasher
+- amenity_doorman
+- amenity_dryer
+- amenity_elevator
+- amenity_essentials
+- amenity_ethernet_connection
+- amenity_extra_pillows_and_blankets
+- amenity_extra_space_around_bed
+- amenity_familykid_friendly
+- amenity_fire_extinguisher
+- amenity_first_aid_kit
+- amenity_fixed_grab_bars_for_shower
+- amenity_flat_path_to_guest_entrance
+- amenity_free_parking_on_premises
+- amenity_free_street_parking
+- amenity_garden_or_backyard
+- amenity_gym
+- amenity_hair_dryer
+- amenity_handheld_shower_head
+- amenity_hangers
+- amenity_heating
+- amenity_high_chair
+- amenity_host_greets_you
+- amenity_hot_tub
+- amenity_hot_water
+- amenity_indoor_fireplace
+- amenity_iron
+- amenity_keypad
+- amenity_kitchen
+- amenity_kitchen_utensils
+- amenity_laptop_friendly_workspace
+- amenity_lock_on_bedroom_door
+- amenity_lockbox
+- amenity_long_term_stays_allowed
+- amenity_luggage_dropoff_allowed
+- amenity_microwave
+- amenity_no_stairs_or_steps_to_enter
+- amenity_other
+- amenity_outlet_covers
+- amenity_oven
+- amenity_paid_parking
+- amenity_pets
+- amenity_pool
+- amenity_private_entrance
+- amenity_private_living_room
+- amenity_refrigerator
+- amenity_roll_in_shower
+- amenity_room_darkening_shades
+- amenity_safety_card
+- amenity_self_check_in
+- amenity_single_level_home
+- amenity_smart_lock
+- amenity_smoke_detector
+- amenity_smoking_allowed
+- amenity_stove
+- amenity_suitable_for_events
+- amenity_toilet
+- amenity_toilet_paper
+- amenity_tv
+- amenity_washer
+- amenity_waterfront
+- amenity_well_lit_path_to_entrance
+- amenity_wheelchair_accessible
+- amenity_wide_clearance_to_shower
+- amenity_wide_doorway_to_guest_bathroom
+- amenity_wide_entrance
+- amenity_wide_hallways
+- amenity_wifi
+- amenity_window_guards
+
+unused_amenities:
+- amenity_translation_missing_enhosting_amenity_49
+- amenity_translation_missing_enhosting_amenity_50
+
+redundant_amenities:
+  air_conditioning: ['air_conditioning', 'central_air_conditioning']
+  bathtub: ['bathtub', 'soaking_tub']
+  balcony: ['balcony', 'patio_or_balcony']
+  bed_clothes: ['bed_linens', 'bedroom_comforts']
+  bathroom_essentials: ['body_soap', 'shampoo', 'bathroom_essentials']
+  crib: ['crib', 'pack_n_playtravel_crib']
+  kitchen_utensils: ['dishes_and_silverware', 'cooking_basics', 'full_kitchen']
+  oven: ['oven', 'gas_oven', 'convection_oven', 'double_oven', 'steam_oven']
+  coffee_maker: ['coffee_maker', 'espresso_machine']
+  tv: ['tv', 'smart_tv', 'cable_tv']
+  streaming_platforms: ['netflix', 'hbo_go']
+  paid_parking: ['paid_parking_on_premises', 'paid_parking_off_premises']
+  private_bathroom: ['private_bathroom', 'en_suite_bathroom']
+  wifi: ['wifi', 'pocket_wifi', 'internet']
+  washer: ['washer', 'washer__dryer']
+  wide_entrance: ['wide_entrance', 'wide_entrance_for_guests', 'wide_entryway']
+  hot_tub: ['hot_tub','private_hot_tub', 'jetted_tub']
+  pets: ['cats','dogs','other_pets', 'pets_live_on_this_property', 'pets_allowed']
+  
+target_column: price

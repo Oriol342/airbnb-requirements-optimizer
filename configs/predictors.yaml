@@ -1,0 +1,35 @@
+split:
+  test_size: 0.2
+  seed: 42
+
+models_dir: trained_models/predictors
+results_dir: results/4-Predictors_Final_Test
+
+default_model: gb_log
+
+models:
+  mean: {}
+  median: {}
+
+  ridge_log:
+    params:
+      alpha: 500.0
+
+  knn_log:
+    params:
+      k: 2
+
+  rf_log:
+    params:
+      n_trees: 10
+      max_depth: 16
+      min_samples_leaf: 1
+      seed: 42
+
+  gb_log:
+    params:
+      n_estimators: 300
+      learning_rate: 0.2
+      max_depth: 6
+      subsample: 0.85
+      seed: 42

@@ -1,0 +1,61 @@
+optimizers:
+  bayesian:
+    class: bayesian
+    params:
+      multivariate: true
+      n_startup_trials: 5
+    cv:
+      criterion: loss
+      value: 0.185641
+      se: 0.001653
+      n_configurations: 6
+      predictors:
+      - ridge_log
+      - rf_log
+      - gb_log
+      - knn_log
+      max_evaluations: 150
+      date: '2026-12-10'
+  genetic_algorithm:
+    class: genetic_algorithm
+    params:
+      elite_size: 2
+      immigrant_lambda_increase: 0.5
+      immigrant_lambda_max: 4.0
+      max_offspring_attempts: 30
+      mutation_lambda: 2.0
+      mutation_probability: 0.5
+      n_immigrant_candidates: 2
+      patience: 10
+      population_size: 20
+      tournament_size: 3
+    cv:
+      criterion: loss
+      value: 0.165901
+      se: 0.010212
+      n_configurations: 27
+      predictors:
+      - ridge_log
+      - rf_log
+      - gb_log
+      - knn_log
+      max_evaluations: 150
+      date: '2026-12-10'
+  simulated_annealing:
+    class: simulated_annealing
+    params:
+      cooling_rate: 0.995
+      initial_temperature: 2.0
+      min_temperature: 0.001
+    cv:
+      criterion: loss
+      value: 0.198318
+      se: 0.007822
+      n_configurations: 12
+      predictors:
+      - ridge_log
+      - rf_log
+      - gb_log
+      - knn_log
+      max_evaluations: 150
+      date: '2026-12-10'

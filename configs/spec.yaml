@@ -1,0 +1,29 @@
+rho: 0.5
+
+numeric_rules:
+  accommodates:   {step: 1.0, direction: down, limit: 1.0}
+  bathrooms:      {step: 0.5, direction: down, limit: 0.5}
+  bedrooms:       {step: 1.0, direction: down, limit: 1.0}
+  beds:           {step: 1.0, direction: down, limit: 1.0}
+  minimum_nights: {step: 1.0, direction: up,   limit: 365.0}
+
+binary_groups:
+  room_type:
+    mode: choice
+    prefix: room_
+  property_type:
+    mode: choice
+    prefix: property_
+  neighbourhood:
+    mode: choice
+    prefix: neighbourhood_
+  amenities:
+    mode: remove
+    prefix: amenity_
+  host_is_superhost:
+    mode: independent
+    prefix: host_is_superhost
+
+numeric_relations:
+  - {left: bedrooms, op: "<=", right: accommodates}
+  - {left: bedrooms, op: "<=", right: beds}

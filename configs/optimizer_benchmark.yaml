@@ -1,0 +1,63 @@
+# configs/optimizer_benchmark.yaml
+#
+# Protocol of the optimizer benchmark. The hyperparameter CV (optimizer_cv_experiments.py) and the final comparison
+# (optimizer_final_experiment.py) read the SAME `protocol`, so the configurations are chosen under exactly the
+# conditions in which they are compared. Changing `protocol` after the CV means repeating the CV.
+
+protocol:
+  # Predictors of predictors.yaml on which every configuration is run ("all" = every model of the file).
+  predictors: all
+  # A constant predictor (mean, median) gives a price that no relaxation can change: every request with a budget
+  # below it is unsolvable for every optimizer, so it only adds computation.
+  exclude_predictors: [mean, median]
+
+  # budget = factor * reference price.
+  #   predicted_price: price the predictor gives to the listing as it is. The difficulty is the same for every
+  #                    predictor and x0 never fits (factor < 1), so every request needs relaxation.
+  #   true_price:      real price of the listing (the same request for every predictor).
+  budget_reference: true_price
+  # From easy to hard. Check `prevalence` in the CV report: a factor where (almost) no run succeeds gives no signal.
+  budget_factors: [0.9, 0.75, 0.6]
+
+  # Same allowance of price queries for every method (hard limit). It is THE budget of the comparison.
+  max_evaluations: 150
+  # Only a safety net: the evaluations are the real limit.
+  max_iterations: 10000
+
+  # Listings are stratified by true price in this many quantile bins (same number of listings in each).
+  n_strata: 4
+  # Fraction of the train split used as the validation subset (listings of the CV).
+  validation_fraction: 0.2
+
+cv:
+  n_listings: 150       # listings of the validation subset
+  n_folds: 5            # groups of listings, only to estimate the standard error of the means
+  repeats: 2            # seeds per (configuration, request)
+  seed: 1               # chooses the listings (must be different from final.seed)
+  criterion: loss       # loss | success | solve_rate | anytime_auc | cost_gap | best_known_rate
+
+  # Grid of every optimizer: a list is a dimension of the product, a scalar is fixed.
+  grid:
+    simulated_annealing:
+      initial_temperature: [0.5, 2.0, 5.0]
+      cooling_rate: [0.95, 0.97, 0.99, 0.995]
+      min_temperature: 0.001
+    genetic_algorithm:
+      population_size: [10, 20, 30]
+      elite_size: 2
+      tournament_size: 3
+      mutation_probability: [0.1, 0.25, 0.5]
+      mutation_lambda: [0.5, 1.0, 2.0]
+      patience: 10
+      max_offspring_attempts: 30
+      n_immigrant_candidates: 2
+      immigrant_lambda_increase: 0.5
+      immigrant_lambda_max: 4.0
+    bayesian:
+      n_startup_trials: [5, 10, 20]
+      multivariate: [false, true]
+
+final:
+  n_listings: 100       # listings of the test split
+  repeats: 3
+  seed: 2
